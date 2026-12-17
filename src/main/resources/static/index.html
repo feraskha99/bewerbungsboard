@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Jobspur · Bewerbungen</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#board"><img src="/mark.svg" alt="" width="34" height="34">Jobspur</a>
+      <nav aria-label="Hauptmenü">
+        <a href="#board"><i data-icon="grid"></i>Bewerbungen</a>
+        <a href="#dates"><i data-icon="calendar"></i>Termine</a>
+        <a href="#archive"><i data-icon="archive"></i>Archiv</a>
+      </nav>
+      <button id="mode" class="mode" type="button" aria-label="Speichermodus anzeigen" hidden></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1 id="page-title">Bewerbungen</h1>
+      <button class="primary" id="new" disabled><i data-icon="plus"></i>Neue Bewerbung</button>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <button id="upcoming" type="button" hidden></button>
+    <div class="toolbar">
+      <label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="Bewerbungen durchsuchen" placeholder="Firma, Stelle oder Ort suchen"></label>
+      <label id="sort-box" class="sort">
+        <i data-icon="sort"></i>
+        <select id="sort" aria-label="Bewerbungen sortieren">
+          <option value="recent">Zuletzt geändert</option>
+          <option value="company">Firma A–Z</option>
+          <option value="applied">Bewerbungsdatum</option>
+        </select>
+      </label>
+      <div id="views" class="switch" role="group" aria-label="Ansicht">
+        <button id="board" aria-pressed="true"><i data-icon="columns"></i>Board</button>
+        <button id="list" aria-pressed="false"><i data-icon="list"></i>Liste</button>
+      </div>
+    </div>
+    <div id="results" aria-live="polite">Bewerbungen werden geladen …</div>
+  </main>
+
+  <dialog id="mode-dialog" aria-labelledby="mode-title">
+    <div class="dialog-head">
+      <h2 id="mode-title">Speichermodus</h2>
+      <button class="icon" aria-label="Schließen" data-close><i data-icon="x"></i></button>
+    </div>
+    <p id="mode-text"></p>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-head">
+      <h2 id="editor-title">Neue Bewerbung</h2>
+      <button class="icon" aria-label="Schließen" data-close><i data-icon="x"></i></button>
+    </div>
+    <form id="form">
+      <label>Unternehmen<input name="company" required maxlength="100" placeholder="Firmenname" autofocus></label>
+      <label>Stellenbezeichnung<input name="title" required maxlength="120" placeholder="z. B. Werkstudent Java"></label>
+      <div class="pair">
+        <label>Ort<input name="location" maxlength="100" placeholder="Stadt oder Remote"></label>
+        <label>Status<select name="stage" required></select></label>
+      </div>
+      <div class="pair" id="timing">
+        <label id="applied-label">Beworben am<input type="date" name="appliedOn"></label>
+        <label id="interview-label">Gespräch (Ortszeit)<input type="datetime-local" name="interviewAt"></label>
+      </div>
+      <label>Stellenanzeige
+        <span class="url-line"><input name="url" type="url" maxlength="1024" placeholder="https://…"><a id="open-url" aria-label="Stellenanzeige öffnen" target="_blank" rel="noopener noreferrer" hidden><i data-icon="external"></i></a></span>
+      </label>
+      <label>Notizen<textarea name="notes" rows="3" maxlength="3000" placeholder="Kontaktperson, nächste Schritte, offene Fragen …"></textarea></label>
+      <p class="error" id="problem" role="alert" hidden></p>
+      <div class="actions">
+        <button id="remove" class="danger" type="button">Löschen</button>
+        <button class="secondary" type="button" data-close>Abbrechen</button>
+        <button class="primary" type="submit">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Bewerbung löschen?</h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button class="secondary" data-close>Abbrechen</button>
+      <button id="delete" class="primary">Endgültig löschen</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
